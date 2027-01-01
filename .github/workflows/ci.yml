@@ -83,3 +83,8 @@ jobs:
             unzip -o -q pv.zip && chmod +x pluginval
             xvfb-run -a ./pluginval --strictness-level 10 --validate-in-process --timeout-ms 300000 --validate "$V"
           fi
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KnightStation-VST3-${{ runner.os }}
+          path: build/KnightStation_artefacts/Release/VST3/Knight Station.vst3
